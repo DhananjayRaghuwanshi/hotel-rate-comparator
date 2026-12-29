@@ -1,0 +1,29 @@
+{
+  "name": "hotel-rate-comparator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Finds the cheapest hotel rate from two suppliers, orchestrated with Temporal",
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "engines": {
+    "node": ">=20.9"
+  },
+  "scripts": {
+    "dev": "concurrently -n temporal,worker,api,web -c magenta,yellow,cyan,green \"npm:temporal\" \"npm:worker\" \"npm:api\" \"npm:web\"",
+    "temporal": "npm run temporal -w backend",
+    "worker": "npm run worker -w backend",
+    "api": "npm run api -w backend",
+    "web": "npm run dev -w frontend",
+    "test": "npm test -w backend && npm test -w frontend",
+    "test:unit": "npm run test:unit -w backend && npm test -w frontend",
+    "test:workflow": "npm run test:workflow -w backend",
+    "test:coverage": "npm run test:coverage -w backend",
+    "typecheck": "npm run typecheck -w backend && npm run typecheck -w frontend"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0",
+    "typescript": "5.9"
+  }
+}
